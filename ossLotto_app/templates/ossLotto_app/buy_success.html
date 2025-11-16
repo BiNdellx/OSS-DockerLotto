@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>구매 완료</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f9f9f9;
+    }
+    .success-box {
+      display: inline-block;
+      background: white;
+      padding: 40px 60px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0078ff;
+      margin-bottom: 10px;
+    }
+    .ticket-info {
+      font-size: 18px;
+      color: #333;
+      margin-top: 15px;
+    }
+    .button-container {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #0078ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: background 0.2s ease;
+    }
+    a:hover {
+      background-color: #005fd4;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="success-box">
+    <h2>✅ 구매 완료!</h2>
+    <div class="ticket-info">
+      <p>{{ current_draw }}회차 로또 티켓이 성공적으로 구매되었습니다.</p>
+      <p>당신의 번호: <strong>{{ ticket.numbers }}</strong></p>
+    </div>
+
+    <!-- ✅ 버튼 2개: 다시 구매하기 / 마이페이지로 -->
+    <div class="button-container">
+      <a href="{% url 'buy_ticket' %}">🎟 다시 구매하기</a>
+      <a href="{% url 'mypage' %}">🏠 마이페이지로</a>
+    </div>
+  </div>
+</body>
+</html>

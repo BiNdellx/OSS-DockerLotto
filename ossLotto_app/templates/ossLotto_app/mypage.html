@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>마이페이지</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f5f8ff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      margin-top: 80px;
+      color: #222;
+    }
+
+    .menu-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 240px;
+      height: 160px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-decoration: none;
+      color: #222;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .menu-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 80px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h2>👤 {{ request.user.username }} 님의 마이페이지</h2>
+
+  <div class="menu-container">
+    <!-- 1️⃣ 로또 새로 구매하기 -->
+    <a href="{% url 'buy_ticket' %}" class="menu-card">
+      <div class="menu-icon">🎟</div>
+      <div class="menu-text"><strong>로또 새로 구매하기</strong></div>
+    </a>
+
+    <!-- 2️⃣ 당첨 확인하기 -->
+    <a href="{% url 'check_result' %}" class="menu-card">
+      <div class="menu-icon">🎰</div>
+      <div class="menu-text"><strong>당첨 확인하기</strong></div>
+    </a>
+
+    <!-- 3️⃣ 로그아웃 -->
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="menu-card" style="border:none; background:none; cursor:pointer;">
+        <div class="menu-icon">🚪</div>
+        <div class="menu-text"><strong>로그아웃 하기</strong></div>
+      </button>
+    </form>
+  </div>
+
+  <footer>32221620 박경빈 오픈소스SW기초 과제2 - Django & Docker / 로또 사이트 구축하기</footer>
+</body>
+</html>

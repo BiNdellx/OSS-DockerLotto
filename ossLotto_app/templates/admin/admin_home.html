@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>OSS Lotto 관리자 대시보드</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background:#f5f7fa; text-align:center; }
+    header { background:#0078ff; color:white; padding:20px; font-size:24px; }
+    a.btn { display:inline-block; margin:15px; background:#0078ff; color:white;
+            padding:15px 30px; border-radius:8px; text-decoration:none; font-weight:bold; }
+    a.btn:hover { background:#005ecc; }
+  </style>
+</head>
+<body>
+  <header>📊 OSS Lotto 관리자 전용 시스템</header>
+  <p style="margin-top:30px;">안녕하세요, <strong>{{ user.username }}</strong> 님 👋</p>
+  <a href="/admin/sales/" class="btn">💰 판매 실적</a>
+  <a href="/admin/draw/" class="btn">🎰 로또 추첨</a>
+  <a href="/admin/winners/" class="btn">🏆 당첨자 현황</a>
+</body>
+</html>

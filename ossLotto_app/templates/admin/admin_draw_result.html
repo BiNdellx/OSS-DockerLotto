@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ result.draw_number }}회차 당첨 결과</title>
+  <style>
+    body { font-family: 'Segoe UI'; background:#f5f7fa; text-align:center; }
+    header { background:#0078ff; color:white; padding:20px; font-size:22px; }
+    .numbers { background:white; display:inline-block; margin-top:30px; padding:20px 30px;
+               border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .num { display:inline-block; background:#0078ff; color:white; border-radius:50%;
+           width:40px; height:40px; line-height:40px; margin:5px; font-weight:bold; }
+    .bonus { background:#ffaa00 !important; }
+    a.btn { display:inline-block; margin-top:30px; background:#555; color:white;
+            padding:10px 25px; border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>🎰 {{ result.draw_number }}회차 로또 추첨 결과</header>
+
+  <div class="numbers">
+    {% for n in result.winning_numbers %}
+      <div class="num">{{ n }}</div>
+    {% endfor %}
+    <div class="num bonus">+</div>
+    <div class="num bonus">{{ result.bonus_number }}</div>
+  </div>
+
+  <p style="margin-top:25px; color:#555;">추첨일: {{ result.draw_date|date:"Y-m-d H:i" }}</p>
+  <a href="/admin/draw/" class="btn">← 추첨 관리로 돌아가기</a>
+  <a href="/admin/" class="btn">🏠 대시보드</a>
+</body>
+</html>

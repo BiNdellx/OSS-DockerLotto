@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로또 구매</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background-color: #f9f9f9;
+    }
+    h2 { color: #222; margin-bottom: 10px; }
+    .draw-info {
+      font-size: 18px;
+      color: #0078ff;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+    form {
+      display: inline-block;
+      background: #fff;
+      padding: 30px 50px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .number-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    input[type="number"] {
+      width: 70px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin: 5px 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #0078ff;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover { background-color: #005fd4; }
+
+    /* ✅ 모달 스타일 */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .modal input {
+      width: 80px;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .modal button {
+      margin: 0 10px;
+      padding: 8px 15px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>🎟 로또 번호 선택</h2>
+  <div class="draw-info">
+    현재 <span style="color:#005fd4;">{{ current_draw }}회차</span> 로또 구매 중
+  </div>
+
+  <!-- 기존 수동 폼 -->
+  <form method="post">
+    {% csrf_token %}
+    <div class="number-row">
+      {% for field in form %}
+        {{ field }}
+      {% endfor %}
+    </div>
+    <div>
+      <button type="button" onclick="autoGenerate()">자동 번호 생성</button>
+      <button type="submit">결정 완료</button>
+    </div>
+  </form>
+
+  <!-- ✅ 여러 장 자동 구매 버튼 -->
+  <div style="margin-top: 40px;">
+    <button type="button" onclick="openModal()">🎟 여러 장 자동 구매</button>
+  </div>
+
+  <!-- ✅ 모달 입력창 -->
+  <div id="multiBuyModal" class="modal">
+    <div class="modal-content">
+      <h3>몇 장 구매하시겠습니까?</h3>
+      <input type="number" id="ticketCount" min="1" max="20" value="1"> 장<br>
+      <button onclick="closeModal()">취소</button>
+      <button onclick="multiBuy()">완료</button>
+    </div>
+  </div>
+
+  <script>
+    // ✅ 단일 자동 번호 생성 (기존)
+    function autoGenerate() {
+      const nums = [];
+      while (nums.length < 6) {
+        const n = Math.floor(Math.random() * 45) + 1;
+        if (!nums.includes(n)) nums.push(n);
+      }
+      nums.sort((a,b)=>a-b);
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById("id_number" + i).value = nums[i-1];
+      }
+    }
+
+    // ✅ 모달 열기/닫기
+    function openModal() {
+      document.getElementById("multiBuyModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("multiBuyModal").style.display = "none";
+    }
+
+    // ✅ 여러 장 구매 기능
+    function multiBuy() {
+      const count = parseInt(document.getElementById("ticketCount").value);
+      if (isNaN(count) || count <= 0) {
+        alert("1장 이상 입력해주세요.");
+        return;
+      }
+      closeModal();
+
+      // 서버로 여러 장 요청
+      fetch("{% url 'multi_buy' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": "{{ csrf_token }}",
+        },
+        body: JSON.stringify({ count }),
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "ok") {
+          alert(`${data.count}장의 로또를 구매했습니다!`);
+          window.location.href = "{% url 'mypage' %}";
+        } else {
+          alert("구매 중 오류가 발생했습니다.");
+        }
+      })
+      .catch(() => alert("서버 통신 오류!"));
+    }
+  </script>
+</body>
+</html>

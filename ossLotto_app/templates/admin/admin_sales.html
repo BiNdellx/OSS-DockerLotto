@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>판매 실적</title>
+  <style>
+    body { font-family: 'Segoe UI'; background:#f5f7fa; text-align:center; }
+    header { background:#0078ff; color:white; padding:20px; font-size:22px; }
+    table { margin:30px auto; border-collapse:collapse; width:80%; background:white; }
+    th, td { padding:10px; border:1px solid #ddd; }
+    th { background:#0078ff; color:white; }
+    a.btn { display:inline-block; margin-top:20px; background:#555; color:white; padding:10px 25px;
+            border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>💰 로또 판매 실적</header>
+  <table>
+    <thead>
+      <tr><th>회차</th><th>구매자 수</th><th>티켓 수</th><th>총 판매액</th></tr>
+    </thead>
+    <tbody>
+      {% for s in sales %}
+      <tr>
+        <td>{{ s.draw_number }}회차</td>
+        <td>{{ s.user_count }}</td>
+        <td>{{ s.ticket_count }}</td>
+        <td>{{ s.total_amount }}원</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">판매 내역이 없습니다.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="/admin/" class="btn">← 대시보드로 돌아가기</a>
+</body>
+</html>

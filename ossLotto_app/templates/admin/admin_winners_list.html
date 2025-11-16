@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #e8f1ff, #ffffff);
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #004aad;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 18px;
+            transition: all .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0056d2;
+        }
+
+        .back-btn {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎰 회차별 당첨자 확인</h1>
+
+{% for dn in draw_numbers %}
+    <div class="card">
+        <h3>{{ dn }}회차</h3>
+        <a class="btn" href="/admin/winners/{{ dn }}/">당첨자 보기</a>
+    </div>
+{% empty %}
+    <p>아직 발표된 회차가 없습니다.</p>
+{% endfor %}
+
+<a href="/admin/">
+    <button class="btn back-btn">← 관리자 홈으로 돌아가기</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>회원가입</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f9f9f9;
+      text-align: center;
+      margin-top: 80px;
+    }
+    form {
+      display: inline-block;
+      background: #fff;
+      padding: 40px 60px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input {
+      display: block;
+      width: 250px;
+      padding: 10px;
+      margin: 10px auto;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 6px;
+      background-color: #0078ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #005fd4;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      color: #0078ff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>📝 회원가입</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">가입하기</button>
+  </form>
+
+  <a href="/accounts/login/">이미 계정이 있으신가요? 로그인하기</a>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(to bottom, #e8f1ff, #ffffff);
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #004aad;
+        }
+
+        h3 {
+            color: #004aad;
+        }
+
+        table {
+            width: 95%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f2f7ff;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0056d2;
+        }
+
+        .tag {
+            font-weight: bold;
+            color: #004aad;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🎊 {{ draw_number }}회차 당첨자 상세 정보</h1>
+
+<h3>
+    🔹 당첨 번호: 
+    <span class="tag">{{ result.winning_numbers }}</span>  
+    🔹 보너스 번호: 
+    <span class="tag">{{ result.bonus_number }}</span>
+</h3>
+
+<table>
+    <tr>
+        <th>등수</th>
+        <th>사용자</th>
+        <th>구매 번호</th>
+        <th>맞춘 개수</th>
+        <th>보너스 여부</th>
+        <th>상금</th>
+    </tr>
+
+    {% for w in winners %}
+    <tr>
+        <td>{{ w.rank }}등</td>
+        <td>{{ w.user }}</td>
+        <td>{{ w.numbers }}</td>
+        <td>{{ w.matched }}</td>
+        <td>{{ w.bonus|yesno:"O,X" }}</td>
+        <td>{{ w.prize }}원</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">당첨자가 없습니다.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3 style="margin-top: 30px;">📊 당첨자 통계</h3>
+
+<p>총 당첨자: <b>{{ total }}</b>명</p>
+<ul>
+    {% for rank, c in stats.items %}
+        <li>{{ rank }}등: {{ c }}명</li>
+    {% endfor %}
+</ul>
+
+<a href="/admin/winners/" class="btn">← 회차 목록으로</a>
+<a href="/admin/" class="btn">관리자 홈</a>
+
+</body>
+</html>

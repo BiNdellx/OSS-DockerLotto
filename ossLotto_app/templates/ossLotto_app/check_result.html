@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>당첨 결과 확인</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 60px;
+    }
+    h2 { color: #222; text-align: center; }
+    .draw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .draw-btn {
+      background-color: #0078ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s ease;
+      width: 160px;
+    }
+    .draw-btn:hover { background-color: #005fd4; transform: translateY(-2px); }
+    .draw-btn.selected { background-color: #0040a0; }
+
+    .result-box {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 500px;
+      text-align: center;
+    }
+
+    .num-ball {
+      display: inline-block;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      line-height: 40px;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      background-color: #888;
+      margin: 2px;
+    }
+    .num-ball.match { background-color: #0078ff; } /* ✅ 일치 번호 */
+    .num-ball.bonus { background-color: #ff9900; } /* ✅ 보너스 번호 */
+
+    .ticket {
+      background: #f5f9ff;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .rank { font-weight: bold; color: #0078ff; }
+    .prize { color: #009944; font-weight: bold; }
+
+    /* ✅ 왼쪽 하단 고정 뒤로가기 버튼 */
+    .back-fixed {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: #555;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .back-fixed:hover {
+      background: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ 왼쪽 회차 버튼 목록 -->
+  <div class="draw-list">
+    <h2>회차 선택</h2>
+    {% for res in results %}
+      <a href="?draw={{ res.draw_number }}"
+         class="draw-btn {% if selected_result and res.draw_number == selected_result.draw_number %}selected{% endif %}">
+         {{ res.draw_number }}회차 결과 확인
+      </a>
+    {% empty %}
+      <p>등록된 회차가 없습니다.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ✅ 오른쪽 결과 -->
+  <div class="result-box">
+    {% if selected_result %}
+      <h2>{{ selected_result.draw_number }}회차 당첨 결과</h2>
+      <p>추첨일: {{ selected_result.draw_date|date:"Y년 m월 d일" }}</p>
+
+      <h3>당첨 번호</h3>
+      <div>
+        {% for n in selected_result.winning_numbers %}
+          <span class="num-ball">{{ n }}</span>
+        {% endfor %}
+        <span style="margin:0 5px;">+</span>
+        <span class="num-ball bonus">{{ selected_result.bonus_number }}</span>
+      </div>
+
+      <hr>
+      <h3>내 티켓 결과</h3>
+
+      {% if matched_tickets %}
+        {% for t in matched_tickets %}
+          <div class="ticket">
+            <div>
+              <strong>이번 회차 번호:</strong><br>
+              {% for n in t.numbers %}
+                {% if n in t.matched %}
+                  <span class="num-ball match">{{ n }}</span>
+                {% else %}
+                  <span class="num-ball">{{ n }}</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <p class="rank">{{ t.rank }}</p>
+            <p class="prize">상금: {{ t.prize }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>이 회차에는 구매한 티켓이 없습니다.</p>
+      {% endif %}
+    {% else %}
+      <h2>좌측에서 회차를 선택하세요</h2>
+    {% endif %}
+  </div>
+
+  <!-- ✅ 항상 왼쪽 하단에 고정된 뒤로가기 버튼 -->
+  <a href="{% url 'mypage' %}" class="back-fixed">← 마이페이지로 돌아가기</a>
+</body>
+</html>

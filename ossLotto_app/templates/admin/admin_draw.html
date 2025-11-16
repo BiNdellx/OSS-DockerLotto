@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>로또 추첨</title>
+  <style>
+    body { font-family: 'Segoe UI'; background:#f5f7fa; text-align:center; }
+    header { background:#0078ff; color:white; padding:20px; font-size:22px; }
+    .container { margin-top:30px; }
+    .box { background:white; padding:20px; margin:20px auto; width:60%; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    input[type=number] { width:50px; padding:5px; margin:5px; text-align:center; }
+    button { background:#0078ff; color:white; padding:10px 25px; border:none; border-radius:6px; font-size:16px; cursor:pointer; }
+    button:hover { background:#005ecc; }
+    .message { background:#dff0d8; padding:12px; margin-top:20px; display:inline-block; border-radius:8px; }
+    .error { background:#ffdddd; padding:12px; margin-top:20px; display:inline-block; border-radius:8px; }
+    a.btn { display:inline-block; margin-top:25px; background:#555; color:white; padding:10px 25px; border-radius:6px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>🎰 로또 추첨 관리</header>
+  <div class="container">
+
+    <div class="box">
+      <h2>🔹 자동 추첨</h2>
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="action" value="auto">
+        <button type="submit">새 회차 자동 추첨 실행</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>✏️ 수동 추첨</h2>
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="action" value="manual">
+        <div>
+          {% for i in "123456" %}
+          <input type="number" name="num{{ i }}" min="1" max="45" required>
+          {% endfor %}
+        </div>
+        <p>보너스 번호: <input type="number" name="bonus" min="1" max="45" required></p>
+        <button type="submit">수동 번호 등록</button>
+      </form>
+    </div>
+
+    {% if message %}
+      <p class="message">{{ message }}</p>
+    {% endif %}
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <a href="/admin/" class="btn">← 대시보드로 돌아가기</a>
+  </div>
+</body>
+</html>
